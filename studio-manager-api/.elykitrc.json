@@ -1,0 +1,56 @@
+{
+  "projectName": "studio-manager-api",
+  "apiType": "rest",
+  "features": [
+    "users",
+    "profiles",
+    "organizations",
+    "schools",
+    "locations",
+    "rooms",
+    "staff_invitations",
+    "class_templates",
+    "class_sessions",
+    "pricing_plans",
+    "memberships",
+    "class_packs",
+    "credit_transactions",
+    "enrollments",
+    "attendances",
+    "invoices",
+    "invoice_lines",
+    "payments",
+    "notifications",
+    "audit_logs",
+    "subscription_plans",
+    "subscription_addons",
+    "subscriptions"
+  ],
+  "relations": [
+    {
+      "name": "member_of_org",
+      "in": "profiles",
+      "out": "organizations"
+    },
+    {
+      "name": "member_of_school",
+      "in": "profiles",
+      "out": "schools"
+    },
+    {
+      "name": "teaches",
+      "in": "profiles",
+      "out": "class_templates"
+    },
+    {
+      "name": "leads",
+      "in": "profiles",
+      "out": "class_sessions"
+    },
+    {
+      "name": "subscription_addons_attached",
+      "in": "subscriptions",
+      "out": "subscription_addons"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+services:
+  surrealdb:
+    image: surrealdb/surrealdb:latest
+    user: root
+    command: start --user root --pass root --log info rocksdb://data/database.db
+    environment:
+      SURREAL_USER: root
+      SURREAL_PASS: root
+    ports:
+      - "${SURREALDB_PORT:-8000}:8000"
+    volumes:
+      - surrealdb_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "${MINIO_PORT:-9000}:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  iggy:
+    image: apache/iggy:0.6.0
+    ports:
+      - "${IGGY_PORT:-8090}:8090"
+      - "${IGGY_HTTP_PORT:-3101}:3000"
+    volumes:
+      - iggy_data:/var/lib/iggy
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      IGGY_ROOT_USERNAME: iggy
+      IGGY_ROOT_PASSWORD: iggy
+      IGGY_TCP_ADDRESS: 0.0.0.0:8090
+      IGGY_HTTP_ADDRESS: 0.0.0.0:3000
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+
+  # Iggy event consumer (verification emails, background tasks).
+  # Runs the same code as `bun run consumer` outside compose, but containerised
+  # so it always restarts and you don't need to remember to start it. Source is
+  # mounted from the host so edits trigger hot reload via `bun --watch`.
+  consumer: # CONSUMER_SERVICE
+    image: oven/bun:1
+    working_dir: /app
+    command: ["bun", "--watch", "src/consumer/index.ts"]
+    depends_on:
+      surrealdb:
+        condition: service_started
+      iggy:
+        condition: service_started
+    env_file:
+      - .env
+    environment:
+      SURREALDB_URL: http://surrealdb:8000
+      IGGY_TCP_URL: iggy:8090
+      NODE_ENV: development
+    volumes:
+      - .:/app
+    restart: unless-stopped
+
+volumes:
+  surrealdb_data:
+  minio_data:
+  iggy_data:

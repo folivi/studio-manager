@@ -1,0 +1,18 @@
+-- 004 — Flip `is_platform_admin = true` for the founding admin.
+--
+-- The Firebase UID is supplied via env var `FOUNDING_ADMIN_UID` so this
+-- migration is repeatable across environments without baking secrets
+-- into git. The migration runner does NOT do parameter substitution
+-- against the env (it runs the .surql verbatim), so the actual elevation
+-- is performed by a small Bun script wrapped around this DEFINE; see
+-- `scripts/seed-founding-admin.ts` for the executable form. This file
+-- documents the SQL that script runs.
+--
+-- Manual equivalent (run once you know the UID, or skip this migration
+-- and run it by hand if you prefer):
+--   UPDATE users SET is_platform_admin = true WHERE uid = '<your_uid>';
+--
+-- This .surql is a no-op when run by `bun migrate`. It exists in the
+-- numbered series so the audit trail records that the platform-admin
+-- concept was introduced as part of this change.
+DEFINE PARAM $founding_admin_seeded_at VALUE time::now();

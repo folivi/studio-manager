@@ -8,15 +8,15 @@
 
 ## 2. Back-office pages (carried over from bootstrap phases 2–10)
 
-- [ ] 2.1 Phase 2 pages: `OrgSettingsPage`, `SchoolSettingsPage`, `LocationsPage`, `RoomsPage`, `InvitationsPage` (CRUD with shadcn `<Table>` and modal forms).
-- [ ] 2.2 Phase 3 pages: `StaffPage` (list + invite + role edit), `StudentsPage` (search + create + deactivate), `StudentDetailPage`, `InstructorDetailsPage` (self-serve).
-- [ ] 2.3 Phase 4 pages: FullCalendar React integration; `SchedulePage` with day/week/month + filter sidebar + session detail drawer; `ClassTemplatesPage` with RRULE preset picker.
-- [ ] 2.4 Phase 5 pages: `PricingPlansPage`, `IssueMembershipModal`, `IssueClassPackModal`, student-detail panels for active membership/pack.
-- [ ] 2.5 Phase 6 pages: student "Book" button on session drawer with pricing-source picker; staff "Book on behalf of student" form; "My bookings" page.
-- [ ] 2.6 Phase 7 pages: `RosterPage` for instructors — large tap targets (44px+), present/absent/late/no_show toggle group per row, optimistic update with revert on failure. Tablet form factor. Long rosters virtualized with `@tanstack/react-virtual`.
-- [ ] 2.7 Phase 8 pages: `PaymentsPage` (search + record-payment modal), `InvoicesPage`, "Pay invoice" action that opens the record-payment modal pre-filled.
-- [ ] 2.8 Phase 9 pages: notification preferences toggle on the profile page (writes `profiles.notifications_opt_out`).
-- [ ] 2.9 Phase 10 pages: `DashboardPage` (shadcn Cards), `AuditLogPage` (filter form + table).
+- [x] 2.1 Phase 2 pages: `OrgSettingsPage`, `SchoolSettingsPage`, `LocationsPage`, `RoomsPage`, `InvitationsPage` (CRUD with shadcn `<Table>` and modal forms).
+- [x] 2.2 Phase 3 pages: `StaffPage` (list + invite + role edit), `StudentsPage` (search + create + deactivate), `StudentDetailPage`, `InstructorDetailsPage` (self-serve).
+- [x] 2.3 Phase 4 pages: FullCalendar React integration; `SchedulePage` with day/week/month + filter sidebar + session detail drawer; `ClassTemplatesPage` with RRULE preset picker.
+- [x] 2.4 Phase 5 pages: `PricingPlansPage`, `IssueMembershipModal`, `IssueClassPackModal`, student-detail panels for active membership/pack.
+- [x] 2.5 Phase 6 pages: student "Book" button on session drawer with pricing-source picker; staff "Book on behalf of student" form; "My bookings" page.
+- [x] 2.6 Phase 7 pages: `RosterPage` for instructors — large tap targets (44px+), present/absent/late/no_show toggle group per row, optimistic update with revert on failure. Tablet form factor. Long rosters virtualized with `@tanstack/react-virtual`.
+- [x] 2.7 Phase 8 pages: `PaymentsPage` (search + record-payment modal), `InvoicesPage`, "Pay invoice" action that opens the record-payment modal pre-filled.
+- [x] 2.8 Phase 9 pages: notification preferences toggle on the profile page (writes `profiles.notifications_opt_out`).
+- [x] 2.9 Phase 10 pages: `DashboardPage` (shadcn Cards), `AuditLogPage` (filter form + table).
 
 ## 3. Cross-stack smoke walkthroughs (carried over from every bootstrap phase)
 
@@ -36,7 +36,7 @@
 
 ## 4. Validation + archive
 
-- [ ] 4.1 `bun typecheck` passes in `studio-manager-front`.
+- [x] 4.1 `bun typecheck` passes in `studio-manager-front`.
 - [ ] 4.2 All 11 smoke walkthroughs pass without reopening any implementation task.
 - [ ] 4.3 `openspec validate add-mvp-frontend-shell` resolves clean.
 - [ ] 4.4 After human review, run `/opsx:archive add-mvp-frontend-shell` to promote `frontend-shell` into `openspec/specs/`.
